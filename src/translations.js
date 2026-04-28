@@ -1,0 +1,272 @@
+export const translations = {
+  en: {
+    // Navigation
+    nav_home: "Home",
+    nav_report: "Report School",
+    nav_my_reports: "My Reports",
+    nav_connect: "Connect",
+    nav_dashboard: "Dashboard",
+    nav_impact: "Impact",
+    
+    // Home Page
+    home_hero_title1: "Empowering",
+    home_hero_title2: "Every Child",
+    home_hero_title3: "Through Better Education",
+    home_hero_sub: "A dedicated volunteer matching platform connecting communities with NGOs and skilled volunteers to solve real problems and uplift government schools hands-on.",
+    home_btn_report: "Report a Problem",
+    home_btn_volunteer: "Join as Volunteer",
+    home_btn_ngo: "Register as NGO",
+    home_schools_uplifted: "Schools Uplifted",
+    
+    home_how_it_works: "How the Platform Works",
+    home_how_sub: "A transparent ecosystem connecting needs with resources.",
+    home_step1_title: "1. Identify Needs",
+    home_step1_text: "Community members report government schools that are struggling with infrastructure (e.g. lack of blackboards, benches) or resources.",
+    home_step2_title: "2. Connect Resources",
+    home_step2_text: "Verified NGOs and skilled volunteers browse reports and adopt schools based on their domain of expertise.",
+    home_step3_title: "3. Transparent Impact",
+    home_step3_text: "Track real-time progress through our Dashboard, viewing metrics of student learning outcomes and school restorations.",
+
+    // Footer
+    footer_tag: "Empowering every child through better education.",
+    footer_copy: "© 2026 Shiksha Setu Platform. All rights reserved.",
+
+    // Report School Page
+    report_title: "Report a School",
+    report_sub: "Help us identify government schools that need support. Every report creates an opportunity for change.",
+    report_label_name: "Your Name / ID *",
+    report_placeholder_name: "e.g. Rahul S. (Used to track your reports)",
+    report_label_loc: "Location (Village/City/District) *",
+    report_placeholder_loc: "e.g. Rampur Village, UP",
+    report_label_sname: "School Name (Optional)",
+    report_placeholder_sname: "e.g. Government Primary School, Sector 4",
+    report_label_desc: "Description of Issue *",
+    report_placeholder_desc: "Describe what needs help (e.g. broken blackboards, lack of teachers, leaking roof...)",
+    report_label_img: "Upload Image (Optional)",
+    report_img_text: "Click to upload school image",
+    report_btn_submit: "Submit Report",
+    
+    report_success_title: "Thank You!",
+    report_success_sub: "Your report has been received. Redirecting you to the dashboard...",
+
+    // My Reports
+    my_title: "My Reports",
+    my_sub: "Track the impact of the schools you have reported.",
+    my_no_id_title: "No Tracking ID Found",
+    my_no_id_sub: "You haven't reported any schools yet, or you haven't set a tracking name.",
+    my_input_placeholder: "Enter your name if you used one previously",
+    my_no_reports_title: "No Reports Found",
+    my_no_reports_sub: "We couldn't find any schools reported under the name:",
+    my_tracking_for: "Tracking impact for:",
+    my_progress: "Current Progress",
+    my_baseline: "Baseline",
+    my_better: "Better",
+
+    // Dashboard
+    dash_title: "School Transparency Dashboard",
+    dash_sub: "Track the real-time progress and impact on reported schools.",
+    dash_no_schools: "No schools reported yet",
+    dash_no_schools_sub: "Be the first to help identify a school that needs support.",
+    dash_assigned_ngo: "Assigned NGO",
+    dash_none_yet: "None yet",
+    dash_active_vol: "Active Volunteers",
+    dash_overall_imp: "Overall Improvement",
+    dash_based_on: "Based on attendance and infrastructure repair.",
+    dash_recent_up: "Recent Updates",
+    dash_btn_update: "Update Progress",
+
+    // Connect Page
+    conn_title: "Connect & Collaborate",
+    conn_sub: "Whether you are an NGO looking to adopt a school, or a volunteer wanting to share your skills, find the perfect match here.",
+    conn_vol_title: "For Volunteers",
+    conn_vol_sub: "Find NGOs working in your area that need your specific skills.",
+    conn_vol_success: "Successfully Joined!",
+    conn_vol_success_sub: "The school has been notified to expect you. Check the Dashboard!",
+    conn_opp_title: "Opportunities",
+    conn_no_opp: "No schools are currently tracked on the platform.",
+    conn_btn_join: "Join",
+    conn_btn_back: "Back to Search",
+    conn_label_loc: "Your Location",
+    conn_place_loc: "Enter city or district",
+    conn_label_skill: "Your Top Skill",
+    conn_select_skill: "Select a skill",
+    conn_skill_1: "Teaching Core Subjects",
+    conn_skill_2: "Career Mentoring",
+    conn_skill_3: "Arts & Crafts",
+    conn_skill_4: "Sports Coaching",
+    conn_btn_find: "Find Opportunities",
+    conn_ngo_title: "Featured NGOs",
+    conn_ngo_sub: "Browse organizations actively transforming schools.",
+    conn_focus: "Focus:",
+    conn_schools_sup: "Schools Supported:",
+    conn_btn_adopt: "Adopt a School",
+    conn_select_school: "Select a school",
+    conn_btn_confirm: "Confirm Adoption",
+    conn_btn_cancel: "Cancel",
+
+    // Impact
+    impact_title: "Impact Data",
+    impact_sub: "See how the platform is actively transforming education nationwide.",
+    impact_m1: "Student Attendance increase in adopted schools",
+    impact_m2: "Active Volunteers mobilized across rural areas",
+    impact_m3: "Government Schools fully revitalized",
+    impact_trans_title: "The Transformation Journey",
+    impact_trans_sub: "Real results from our intervention programs.",
+    impact_before_label: "BEFORE",
+    impact_before_title: "Low engagement, poor learning levels",
+    impact_b1: "Damaged infrastructure and lack of basic amenities.",
+    impact_b2: "High absenteeism among students and low morale.",
+    impact_b3: "Inadequate learning materials and overcrowded classrooms.",
+    impact_after_label: "AFTER",
+    impact_after_title: "Active classes, improved outcomes",
+    impact_a1: "Bright, repaired classrooms with blackboards and tech access.",
+    impact_a2: "90%+ average attendance with active, uniformed students.",
+    impact_a3: "Dedicated volunteer mentorship and NGO-led programs.",
+
+    // Statuses
+    status_needs: "Needs Support",
+    status_improving: "Improving",
+    status_improved: "Improved",
+    status_ngo: "NGO Assigned"
+  },
+  hi: {
+    // Navigation
+    nav_home: "मुख्य पृष्ठ",
+    nav_report: "स्कूल रिपोर्ट करें",
+    nav_my_reports: "मेरी रिपोर्ट्स",
+    nav_connect: "जुड़ें",
+    nav_dashboard: "डैशबोर्ड",
+    nav_impact: "प्रभाव",
+
+    // Home Page
+    home_hero_title1: "सशक्तिकरण",
+    home_hero_title2: "हर बच्चे का",
+    home_hero_title3: "बेहतर शिक्षा के माध्यम से",
+    home_hero_sub: "समुदायों को गैर सरकारी संगठनों (NGO) और कुशल स्वयंसेवकों से जोड़ने वाला एक समर्पित स्वयंसेवक मिलान मंच, ताकि समस्याओं को हल किया जा सके और बुनियादी शिक्षा में सुधार हो।",
+    home_btn_report: "समस्या रिपोर्ट करें",
+    home_btn_volunteer: "स्वयंसेवक के रूप में जुड़ें",
+    home_btn_ngo: "NGO के रूप में रजिस्टर करें",
+    home_schools_uplifted: "स्कूलों का उत्थान हुआ",
+    
+    home_how_it_works: "यह प्लेटफॉर्म कैसे काम करता है",
+    home_how_sub: "ज़रूरतों को संसाधनों से जोड़ने वाला एक पारदर्शी ढांचा।",
+    home_step1_title: "1. ज़रूरतों की पहचान करें",
+    home_step1_text: "समुदाय के सदस्य उन सरकारी स्कूलों की रिपोर्ट करते हैं जो बुनियादी ढांचे (जैसे ब्लैकबोर्ड, बेंच की कमी) या संसाधनों से जूझ रहे हैं।",
+    home_step2_title: "2. संसाधन जोड़ें",
+    home_step2_text: "सत्यापित NGO और कुशल स्वयंसेवक रिपोर्ट देखते हैं और अपनी विशेषज्ञता के आधार पर स्कूलों को अपनाते हैं।",
+    home_step3_title: "3. पारदर्शी प्रभाव",
+    home_step3_text: "छात्रों के सीखने के परिणामों और स्कूल की बहाली के मेट्रिक्स को देखते हुए, हमारे डैशबोर्ड के माध्यम से वास्तविक समय में प्रगति को ट्रैक करें।",
+
+    // Footer
+    footer_tag: "बेहतर शिक्षा के माध्यम से हर बच्चे को सशक्त बनाना।",
+    footer_copy: "© 2026 Shiksha Setu प्लेटफॉर्म। सर्वाधिकार सुरक्षित।",
+
+    // Report School Page
+    report_title: "स्कूल की रिपोर्ट करें",
+    report_sub: "उन सरकारी स्कूलों की पहचान करने में हमारी मदद करें जिन्हें सहयोग की आवश्यकता है। हर रिपोर्ट बदलाव का एक अवसर पैदा करती है।",
+    report_label_name: "आपका नाम / आईडी *",
+    report_placeholder_name: "उदा. राहुल एस. (आपकी रिपोर्ट को ट्रैक करने के लिए)",
+    report_label_loc: "स्थान (गाँव/शहर/ज़िला) *",
+    report_placeholder_loc: "उदा. रामपुर गाँव, यूपी",
+    report_label_sname: "स्कूल का नाम (वैकल्पिक)",
+    report_placeholder_sname: "उदा. राजकीय प्राथमिक विद्यालय, सेक्टर 4",
+    report_label_desc: "समस्या का विवरण *",
+    report_placeholder_desc: "बताएं कि क्या मदद चाहिए (उदा. टूटे हुए ब्लैकबोर्ड, शिक्षकों की कमी, छत से टपकता पानी...)",
+    report_label_img: "छवि अपलोड करें (वैकल्पिक)",
+    report_img_text: "स्कूल की छवि अपलोड करने के लिए क्लिक करें",
+    report_btn_submit: "रिपोर्ट सबमिट करें",
+    
+    report_success_title: "धन्यवाद!",
+    report_success_sub: "आपकी रिपोर्ट प्राप्त हो गई है। आपको डैशबोर्ड पर रीडायरेक्ट किया जा रहा है...",
+
+    // My Reports
+    my_title: "मेरी रिपोर्ट्स",
+    my_sub: "आपके द्वारा रिपोर्ट किए गए स्कूलों के प्रभाव को ट्रैक करें।",
+    my_no_id_title: "कोई ट्रैकिंग आईडी नहीं मिली",
+    my_no_id_sub: "आपने अभी तक किसी स्कूल की रिपोर्ट नहीं की है, या आपने ट्रैकिंग नाम सेट नहीं किया है।",
+    my_input_placeholder: "अपना नाम दर्ज करें यदि आपने पहले उपयोग किया था",
+    my_no_reports_title: "कोई रिपोर्ट नहीं मिली",
+    my_no_reports_sub: "हमें इस नाम से कोई रिपोर्ट किया गया स्कूल नहीं मिला:",
+    my_tracking_for: "इसके लिए प्रभाव ट्रैक कर रहे हैं:",
+    my_progress: "वर्तमान प्रगति",
+    my_baseline: "आधार",
+    my_better: "बेहतर",
+
+    // Dashboard
+    dash_title: "स्कूल पारदर्शिता डैशबोर्ड",
+    dash_sub: "रिपोर्ट किए गए स्कूलों पर वास्तविक समय की प्रगति और प्रभाव को ट्रैक करें।",
+    dash_no_schools: "अबतक कोई स्कूल रिपोर्ट नहीं किया गया",
+    dash_no_schools_sub: "सहायता की आवश्यकता वाले स्कूल की पहचान करने वाले पहले व्यक्ति बनें।",
+    dash_assigned_ngo: "असाइन किया गया NGO",
+    dash_none_yet: "अभी तक कोई नहीं",
+    dash_active_vol: "सक्रिय स्वयंसेवक",
+    dash_overall_imp: "समग्र सुधार",
+    dash_based_on: "उपस्थिति और बुनियादी ढांचे की मरम्मत के आधार पर।",
+    dash_recent_up: "हाल के अपडेट",
+    dash_btn_update: "प्रगति अपडेट करें",
+
+    // Connect Page
+    conn_title: "जुड़ें और सहयोग करें",
+    conn_sub: "चाहे आप एक NGO हों जो किसी स्कूल को अपनाना चाहते हैं, या एक स्वयंसेवक जो अपना कौशल साझा करना चाहता है, यहाँ सही मिलान खोजें।",
+    conn_vol_title: "स्वयंसेवकों के लिए",
+    conn_vol_sub: "अपने क्षेत्र में ऐसे NGO खोजें जिन्हें आपके विशिष्ट कौशल की आवश्यकता है।",
+    conn_vol_success: "सफलतापूर्वक जुड़ गए!",
+    conn_vol_success_sub: "स्कूल को आपको उम्मीद करने के लिए सूचित कर दिया गया है। डैशबोर्ड की जाँच करें!",
+    conn_opp_title: "अवसर",
+    conn_no_opp: "वर्तमान में प्लेटफॉर्म पर कोई स्कूल ट्रैक नहीं किया जा रहा है।",
+    conn_btn_join: "जुड़ें",
+    conn_btn_back: "खोज पर वापस जाएं",
+    conn_label_loc: "आपका स्थान",
+    conn_place_loc: "शहर या ज़िला दर्ज करें",
+    conn_label_skill: "आपका शीर्ष कौशल",
+    conn_select_skill: "एक कौशल का चयन करें",
+    conn_skill_1: "मुख्य विषय पढ़ाना",
+    conn_skill_2: "करियर मार्गदर्शन",
+    conn_skill_3: "कला और शिल्प",
+    conn_skill_4: "खेल कोचिंग",
+    conn_btn_find: "अवसर खोजें",
+    conn_ngo_title: "चुनिंदा NGO",
+    conn_ngo_sub: "स्कूलों को सक्रिय रूप से बदल रहे संगठनों को ब्राउज़ करें।",
+    conn_focus: "केंद्र:",
+    conn_schools_sup: "समर्थित स्कूल:",
+    conn_btn_adopt: "स्कूल अपनाएं",
+    conn_select_school: "एक स्कूल चुनें",
+    conn_btn_confirm: "गोद लेने की पुष्टि करें",
+    conn_btn_cancel: "रद्द करें",
+
+    // Impact
+    impact_title: "प्रभाव डेटा",
+    impact_sub: "देखें कि कैसे प्लेटफॉर्म सक्रिय रूप से देश भर में शिक्षा को बदल रहा है।",
+    impact_m1: "अपनाए गए स्कूलों में छात्रों की उपस्थिति में वृद्धि",
+    impact_m2: "ग्रामीण क्षेत्रों में सक्रिय स्वयंसेवकों को जुटाया गया",
+    impact_m3: "सरकारी स्कूलों को पूरी तरह से पुनर्जीवित किया गया",
+    impact_trans_title: "परिवर्तन की यात्रा",
+    impact_trans_sub: "हमारे हस्तक्षेप कार्यक्रमों से वास्तविक परिणाम।",
+    impact_before_label: "पहले",
+    impact_before_title: "कम जुड़ाव, खराब सीखने का स्तर",
+    impact_b1: "क्षतिग्रस्त बुनियादी ढांचा और बुनियादी सुविधाओं का अभाव।",
+    impact_b2: "छात्रों के बीच उच्च अनुपस्थिति और मनोबल की कमी।",
+    impact_b3: "अपर्याप्त पठन सामग्री और भीड़भाड़ वाली कक्षाएं।",
+    impact_after_label: "बाद में",
+    impact_after_title: "सक्रिय कक्षाएं, बेहतर परिणाम",
+    impact_a1: "ब्लैकबोर्ड और तकनीकी पहुंच वाली उज्ज्वल, मरम्मत की गई कक्षाएं।",
+    impact_a2: "सक्रिय, वर्दीधारी छात्रों के साथ औसतन 90%+ उपस्थिति।",
+    impact_a3: "समर्पित स्वयंसेवक मार्गदर्शन और NGO द्वारा संचालित कार्यक्रम।",
+
+    // Statuses
+    status_needs: "सहयोग की आवश्यकता",
+    status_improving: "सुधार हो रहा है",
+    status_improved: "सुधार हुआ",
+    status_ngo: "NGO असाइन किया गया"
+  }
+};
+
+export const appName = {
+  en: "Shiksha Setu",
+  hi: "शिक्षा सेतु"
+};
+
+export const tagline = {
+  en: "Bridging the gap in education",
+  hi: "शिक्षा की दूरी को जोड़ना"
+};
