@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CheckCircle, Upload, Mic, MicOff } from 'lucide-react';
 import { useAppContext } from '../context/AppContext';
@@ -9,11 +9,12 @@ const ReportSchool = () => {
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [isListening, setIsListening] = useState(false);
-  const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [aiAnalysis, setAiAnalysis] = useState(null);
   const [followUpQuestions, setFollowUpQuestions] = useState([]);
   const [answers, setAnswers] = useState([]);
-
+  const [imageFile, setImageFile] = useState(null);
+  const [imagePreview, setImagePreview] = useState(null);
+  const [detectedCategory, setDetectedCategory] = useState('');
   const [formData, setFormData] = useState({
     reporterName: localStorage.getItem('edu_user_name') || '',
     phone: '',
@@ -26,156 +27,79 @@ const ReportSchool = () => {
     description: ''
   });
 
-  // eslint-disable-next-line no-unused-vars
-  const generateQuestionnaire = async (_analysis) => {
-    try {
-      const API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
-      const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{
-              parts: [{
-                text: `Generate 3-5 short assessment questions to evaluate severity of this issue.
-Use multiple choice style where possible.
-Return ONLY JSON array.
-
-USER:
-Issue: ${formData.description}
-Type: ${formData.issueType}
-
-Example output:
-[
-{"question": "How many students are affected?", "type": "number"},
-{"question": "How many teachers are available?", "type": "dropdown", "options": ["None","1-2","3+"]}
-]`
-              }]
-            }],
-            generationConfig: {
-              temperature: 0.3,
-              maxOutputTokens: 300
-            }
-          })
-        }
-      );
-
-      const data = await response.json();
-      console.log("Gemini raw response (questionnaire):", data);
-      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-      if (!text) {
-        console.error("AI parse failed (empty text)");
-        return;
-      }
-      
-      const cleaned = text.replace(/```json|```/g, "").trim();
-      const questions = JSON.parse(cleaned);
-      setFollowUpQuestions(questions);
-      setAnswers(new Array(questions.length).fill(""));
-
-    } catch (error) {
-      console.error("Questionnaire generation failed:", error);
-    }
+  const categoryQuestions = {
+    teaching: [
+      "How would you rate the availability of teachers? (1-10)",
+      "How would you rate the quality of teaching? (1-10)",
+      "How would you rate students' understanding? (1-10)"
+    ],
+    infrastructure: [
+      "What is the condition of the classrooms? (1-10)",
+      "How would you rate the condition of the toilets? (1-10)",
+      "How reliable is the electricity/water supply? (1-10)"
+    ],
+    environment: [
+      "How would you rate the cleanliness? (1-10)",
+      "How safe is the school environment? (1-10)",
+      "How is the overall atmosphere? (1-10)"
+    ],
+    general: [
+      "How would you rate the overall condition? (1-10)",
+      "How well is the situation being managed currently? (1-10)"
+    ]
   };
 
-  const analyzeWithAI = async () => {
-    setIsAnalyzing(true);
-    
-    try {
-      const API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
-      const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            contents: [{
-              parts: [{
-                text: `You are an expert in rural education assessment.
-Return ONLY valid JSON. No text outside JSON.
+  const detectCategory = (desc) => {
+    const lowerDesc = desc.toLowerCase();
+    if (/(teacher|teach|study|student|learn|class|book)/.test(lowerDesc)) return 'teaching';
+    if (/(toilet|water|electricity|building|roof|wall|desk|infrastructure)/.test(lowerDesc)) return 'infrastructure';
+    if (/(clean|dirty|safe|atmosphere|environment|garbage|pollution)/.test(lowerDesc)) return 'environment';
+    return 'general';
+  };
 
-{
-"severity_score": number (0-100),
-"urgency": "Low" | "Medium" | "High" | "Critical",
-"structured_summary": "string",
-"recommended_action": "string",
-"estimated_students_at_risk": number
-}
+  const handleAnalyzeClick = () => {
+    const cat = detectCategory(formData.description);
+    setDetectedCategory(cat);
+    setFollowUpQuestions(categoryQuestions[cat]);
+    setAnswers(new Array(categoryQuestions[cat].length).fill(''));
+    setAiAnalysis(null);
+  };
 
-Report details:
-Village: ${formData.village}
-District: ${formData.district}
-Description: ${formData.description}`
-              }]
-            }],
-            generationConfig: {
-              temperature: 0.1,
-              maxOutputTokens: 500
-            }
-          })
-        }
-      );
+  useEffect(() => {
+    if (followUpQuestions.length > 0 && answers.every(a => a !== '')) {
+      const validAnswers = answers.map(Number).filter(n => !isNaN(n));
+      if (validAnswers.length > 0) {
+        const avg = validAnswers.reduce((a, b) => a + b, 0) / validAnswers.length;
+        const severityScore = Math.max(0, Math.min(10, Math.round(10 - avg)));
+        
+        let urgency = 'Low';
+        if (severityScore >= 7) urgency = 'High';
+        else if (severityScore >= 4) urgency = 'Medium';
+        
+        let summary = '';
+        if (detectedCategory === 'teaching') summary = 'Issues reported with teaching staff and academic quality.';
+        else if (detectedCategory === 'infrastructure') summary = 'Physical infrastructure and facilities require attention.';
+        else if (detectedCategory === 'environment') summary = 'School environment, safety, or cleanliness concerns reported.';
+        else summary = 'General school operational issues reported.';
 
-      if (!response.ok) {
-        console.error("API ERROR:", response.status);
-        throw new Error("Gemini API failed");
+        setAiAnalysis({
+          severity_score: severityScore * 10,
+          urgency,
+          structured_summary: summary,
+          recommended_action: urgency === 'High' ? 'Immediate intervention required.' : urgency === 'Medium' ? 'Review and plan improvements.' : 'Monitor the situation.',
+          issue_category: detectedCategory
+        });
       }
+    } else {
+      setAiAnalysis(null);
+    }
+  }, [answers, followUpQuestions, detectedCategory]);
 
-      let analysis;
-
-      try {
-        const data = await response.json();
-        console.log("FULL GEMINI RESPONSE:", data);
-
-        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-
-        if (!rawText) {
-          throw new Error("Empty AI response");
-        }
-
-        console.log("RAW AI TEXT:", rawText);
-
-        const cleaned = rawText
-          .replace(/`json/g, "")
-          .replace(/`/g, "")
-          .trim();
-
-        const start = cleaned.indexOf("{");
-        const end = cleaned.lastIndexOf("}");
-
-        if (start === -1 || end === -1) {
-          throw new Error("No JSON found in response");
-        }
-
-        const jsonString = cleaned.slice(start, end + 1);
-        analysis = JSON.parse(jsonString);
-
-      } catch (parseErr) {
-        console.error("AI parsing failed:", parseErr);
-        // Parsing failed — do NOT silently fall back to fixed scores
-        setIsAnalyzing(false);
-        return;
-      }
-
-      setAiAnalysis(analysis);
-      generateQuestionnaire(analysis);
-
-    } catch (error) {
-      console.error("Gemini analysis failed:", error);
-      // ONLY trigger fallback IF the network/API call itself fails
-      setAiAnalysis({
-        severity_score: 55,
-        urgency: "Medium",
-        structured_summary: formData.description || "Issue reported",
-        recommended_action: "Manual review required",
-        estimated_students_at_risk: 10,
-        issue_category: formData.issueType || "General"
-      });
-    } finally {
-      setIsAnalyzing(false);
+  const handleImageChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setImageFile(file);
+      setImagePreview(URL.createObjectURL(file));
     }
   };
 
@@ -471,18 +395,35 @@ Description: ${formData.description}`
                 padding: '2rem', 
                 textAlign: 'center',
                 cursor: 'pointer',
-                background: '#fafafa'
+                background: '#fafafa',
+                position: 'relative'
               }}>
-                <Upload size={24} color="#9ca3af" style={{ margin: '0 auto 0.5rem auto' }} />
-                <p style={{ color: '#6b7280', fontSize: '0.9rem' }}>{t('report_img_text')}</p>
+                <input 
+                  type="file" 
+                  accept="image/*" 
+                  onChange={handleImageChange}
+                  style={{
+                    position: 'absolute',
+                    top: 0, left: 0, width: '100%', height: '100%',
+                    opacity: 0, cursor: 'pointer', zIndex: 10
+                  }}
+                />
+                {imagePreview ? (
+                  <img src={imagePreview} alt="Preview" style={{ maxHeight: '150px', borderRadius: '8px', margin: '0 auto' }} />
+                ) : (
+                  <>
+                    <Upload size={24} color="#9ca3af" style={{ margin: '0 auto 0.5rem auto' }} />
+                    <p style={{ color: '#6b7280', fontSize: '0.9rem' }}>{t('report_img_text')}</p>
+                  </>
+                )}
               </div>
             </div>
 
             <div style={{ marginBottom: '1.5rem' }}>
               <button 
                 type="button" 
-                onClick={analyzeWithAI} 
-                disabled={isAnalyzing || !formData.description}
+                onClick={handleAnalyzeClick} 
+                disabled={!formData.description}
                 style={{
                   width: '100%',
                   padding: '0.75rem',
@@ -491,15 +432,15 @@ Description: ${formData.description}`
                   background: 'white',
                   color: '#1f2937',
                   fontWeight: '600',
-                  cursor: (isAnalyzing || !formData.description) ? 'not-allowed' : 'pointer',
-                  opacity: (isAnalyzing || !formData.description) ? 0.7 : 1,
+                  cursor: !formData.description ? 'not-allowed' : 'pointer',
+                  opacity: !formData.description ? 0.7 : 1,
                   display: 'flex',
                   justifyContent: 'center',
                   alignItems: 'center',
                   gap: '0.5rem'
                 }}
               >
-                {isAnalyzing ? "Analyzing ground situation..." : "Analyze with AI"}
+                Generate Assessment Questionnaire
               </button>
             </div>
 
@@ -513,7 +454,7 @@ Description: ${formData.description}`
               }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
                   <span style={{ fontWeight: '600', color: '#16a34a', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    ✅ AI Analysis Complete
+                    ✅ Assessment Results
                   </span>
                   <span style={{
                     padding: '0.25rem 0.75rem',
@@ -560,53 +501,32 @@ Description: ${formData.description}`
             )}
 
             {followUpQuestions.length > 0 && (
-              <div style={{ marginBottom: '2rem', padding: '1.5rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px' }}>
-                <h3 style={{ fontSize: '1.125rem', fontWeight: '600', marginBottom: '0.25rem', color: '#1f2937' }}>📋 Help us understand better</h3>
-                <p style={{ color: '#6b7280', fontSize: '0.875rem', marginBottom: '1.5rem' }}>AI generated these questions based on your report</p>
+              <div style={{ 
+                marginBottom: '2rem', padding: '1.5rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px',
+                transition: 'opacity 0.5s ease-in-out', opacity: 1 
+              }}>
+                <h3 style={{ fontSize: '1.125rem', fontWeight: '600', marginBottom: '0.25rem', color: '#1f2937' }}>📋 Help us assess the severity</h3>
+                <p style={{ color: '#6b7280', fontSize: '0.875rem', marginBottom: '1.5rem' }}>Please rate the following on a scale of 1-10</p>
                 
                 {followUpQuestions.map((q, idx) => (
                   <div key={idx} style={{ marginBottom: '1.5rem' }}>
-                    <label style={{ display: 'block', fontWeight: '600', marginBottom: '0.5rem', color: '#374151' }}>{q.question || q}</label>
-                    {q.type === 'dropdown' && q.options ? (
-                      <select
-                        value={answers[idx] || ''}
-                        onChange={(e) => {
+                    <label style={{ display: 'block', fontWeight: '600', marginBottom: '0.5rem', color: '#374151' }}>{q}</label>
+                    <input 
+                      type="number"
+                      min="1"
+                      max="10"
+                      value={answers[idx] || ''}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        if (val === '' || (Number(val) >= 1 && Number(val) <= 10)) {
                           const newAnswers = [...answers];
-                          newAnswers[idx] = e.target.value;
+                          newAnswers[idx] = val;
                           setAnswers(newAnswers);
-                        }}
-                        style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #e5e7eb', fontSize: '0.95rem', outline: 'none', background: 'white' }}
-                      >
-                        <option value="">Select an option</option>
-                        {q.options.map(opt => (
-                          <option key={opt} value={opt}>{opt}</option>
-                        ))}
-                      </select>
-                    ) : q.type === 'number' ? (
-                      <input 
-                        type="number"
-                        value={answers[idx] || ''}
-                        onChange={(e) => {
-                          const newAnswers = [...answers];
-                          newAnswers[idx] = e.target.value;
-                          setAnswers(newAnswers);
-                        }}
-                        style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #e5e7eb', fontSize: '0.95rem', outline: 'none' }}
-                        placeholder="Number"
-                      />
-                    ) : (
-                      <textarea 
-                        rows={2}
-                        value={answers[idx] || ''}
-                        onChange={(e) => {
-                          const newAnswers = [...answers];
-                          newAnswers[idx] = e.target.value;
-                          setAnswers(newAnswers);
-                        }}
-                        style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #e5e7eb', fontSize: '0.95rem', outline: 'none', resize: 'vertical' }}
-                        placeholder="Your answer (optional)"
-                      />
-                    )}
+                        }
+                      }}
+                      style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #e5e7eb', fontSize: '0.95rem', outline: 'none' }}
+                      placeholder="Rate 1 to 10"
+                    />
                   </div>
                 ))}
               </div>
